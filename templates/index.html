@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monkey Image Similarity Search</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f5f5f5; }
+        img { border-radius: 10px; margin: 10px; }
+        .results img { width: 180px; }
+    </style>
+</head>
+<body>
+
+    <h1>🐒 Monkey Image Similarity Search</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br><br>
+        <button type="submit">Find Similar Images</button>
+    </form>
+
+    {% if uploaded_image %}
+        <h2>Uploaded Image</h2>
+        <img src="{{ uploaded_image }}" width="250">
+    {% endif %}
+
+    {% if results %}
+        <h2>Similar Images</h2>
+        <div class="results">
+            {% for r in results %}
+                <div>
+                    <img src="{{ r.image }}">
+                    <p>Similarity: {{ r.score }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</body>
+</html>
